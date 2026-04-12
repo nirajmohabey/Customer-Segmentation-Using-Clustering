@@ -1,0 +1,33 @@
+# Customer segmentation pipeline — reproducible defaults
+project:
+  name: credit_card_customer_segmentation
+
+paths:
+  raw_data: data/raw/Customer_Data.csv
+  output_dir: outputs
+
+random_seed: 42
+
+preprocess:
+  id_column: CUST_ID
+  drop_columns: []
+  # Impute before scaling; MINIMUM_PAYMENTS has nulls in source data
+  impute_median_columns:
+    - MINIMUM_PAYMENTS
+
+clustering:
+  algorithm_primary: kmeans
+  algorithm_compare: gmm
+  n_init: 25
+  max_iter: 500
+  k_min: 2
+  k_max: 8
+  # If null, k is chosen by max silhouette on training grid
+  n_clusters: null
+
+evaluation:
+  stability_runs: 15
+  stability_seed_start: 42
+
+logging:
+  level: INFO

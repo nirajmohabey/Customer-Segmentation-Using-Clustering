@@ -127,3 +127,8 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Regenerate with: python run.py
+outputs/*.csv
+outputs/*.json
+!outputs/.gitkeep
