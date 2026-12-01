@@ -1,8 +1,8 @@
-# Credit Card Customer Segmentation — Decision System
+# Credit card customer segmentation
 
 ## 1. Executive summary
 
-This repository implements an **end-to-end, reproducible segmentation system** for **credit card customer behavior**. It turns raw account-level features into **stable clusters**, **interpretable business segments**, and **explicit recommended actions** for risk, growth, and servicing—rather than a clustering tutorial.
+Group credit card accounts by spending and payment behavior. The report describes each cluster and suggests actions for risk, growth, or customer service.
 
 **Primary model:** K-Means (with deterministic seeding and multi-restart `n_init`).  
 **Comparison model:** Gaussian Mixture (same `k`, reported for silhouette contrast only).  
