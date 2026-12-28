@@ -33,6 +33,18 @@ def load_raw(path: Path) -> pd.DataFrame:
     return df
 
 
+def check_ids(ids: pd.Series) -> pd.Series:
+    """Every row needs its own non-empty ID, so exports can be matched back to customers."""
+    text = ids.astype("string").str.strip()
+    empty = int((text.isna() | text.eq("")).sum())
+    if empty:
+        raise ValueError(f"{ids.name}: {empty} rows have no ID")
+    repeated = int(text.duplicated(keep=False).sum())
+    if repeated:
+        raise ValueError(f"{ids.name}: {repeated} rows share an ID with another row")
+    return text
+
+
 def preprocess(
     df: pd.DataFrame,
     config: PreprocessConfig,
@@ -48,6 +60,7 @@ def preprocess(
     id_col = config.id_column
     if id_col not in df.columns:
         raise ValueError(f"ID column {id_col!r} not in dataframe")
+    check_ids(df[id_col])
 
     features = config.feature_columns or _feature_columns(df, id_col)
 

@@ -34,7 +34,7 @@ Pure “clustering demos” stop at scatter plots. This project is framed as a *
 - **Domain:** **Credit card customer behavior** (balances, purchases, frequencies, limits, payments, tenure). This is **not** shopping-mall footfall or retail POS traffic; the README and dictionary were aligned to the actual schema.
 - **Dictionary:** `configs/data_dictionary.md`
 
-**Preprocessing notes:** `MINIMUM_PAYMENTS` is median-imputed (313 missing in the source). Rows with remaining NaNs in modeling features are dropped (typically a single row).
+**Preprocessing notes:** `MINIMUM_PAYMENTS` is median-imputed (313 missing in the source). Rows with remaining NaNs in modeling features are dropped (a single row in the bundled data). Every row needs its own `CUST_ID`. The run stops if an ID is empty or repeated.
 
 ---
 
@@ -136,6 +136,8 @@ python -m pip install -r requirements.txt
 python run.py
 python scripts/validate_pipeline.py
 ```
+
+The validator works out the modeled customers again from the source file. It checks that each one is exported exactly once and that cluster totals agree across the assignments, summary and report. Run its tests with `pip install pytest` and `python -m pytest -q`.
 
 - **Config:** `configs/config.yaml` (paths, seeds, k grid, stability run count).
 - **Reproducibility:** fixed seed, pinned dependency ranges in `requirements.txt`.
